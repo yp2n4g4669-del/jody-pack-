@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!-- Build Reference: JP-2026-AH -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جودي باك - مصنع جودي الدولي للتصنيع والتعبئة والتغليف</title>
+    <style>
+        /* ==================== CSS VARIABLES & RESET ==================== */
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --slate: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --amber: #d97706;
+            --amber-hover: #b45309;
+            --amber-soft: #fef3c7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--navy);
+            line-height: 1.6;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== HEADER & NAV ==================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .brand-logo-wrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--navy);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .brand-logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-text-ar {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .brand-text-en {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--amber);
+            letter-spacing: 0.5px;
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .desktop-nav a {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--slate);
+            transition: color 0.2s;
+        }
+
+        .desktop-nav a:hover {
+            color: var(--amber);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 13px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-admin {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .btn-admin:hover {
+            background: var(--navy-light);
+        }
+
+        .btn-cart {
+            position: relative;
+            background: var(--amber-soft);
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .btn-cart:hover {
+            background: #fde68a;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--amber);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: #f1f5f9;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: #fff;
+            border-top: 1px solid var(--border);
+            padding: 12px 16px 16px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mobile-menu a {
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            color: var(--slate);
+            background: var(--bg);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+            color: #fff;
+            padding: 56px 0 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.28) 0%, transparent 70%);
+            top: -80px;
+            left: -60px;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(217, 119, 6, 0.2);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fcd34d;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 1.95rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            max-width: 600px;
+            margin-bottom: 24px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: var(--amber);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: var(--amber-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-light {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #fbbf24;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .section {
+            padding: 56px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 28px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--amber);
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==================== CATALOG & FILTERS ==================== */
+        .search-wrap {
+            max-width: 480px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--amber);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--slate);
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .filter-btn.active {
+            background: var(--navy);
+            color: #fff;
+            border-color: var(--navy);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-media {
+            position: relative;
+            height: 190px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            overflow: hidden;
+        }
+
+        .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-cat-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.88);
+            color: #fbbf24;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .product-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 14px;
+        }
+
+        .product-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.35;
+        }
+
+        .product-price {
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: var(--amber);
+            white-space: nowrap;
+        }
+
+        .product-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: #f1f5f9;
+            color: var(--navy);
+            font-size: 0.86rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        /* ==================== ABOUT & BRANCHES ==================== */
+        .info-section {
+            background: #fff;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .info-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--slate);
+        }
+
+        .info-item strong {
+            color: var(--navy);
+            display: block;
+            font-size: 0.84rem;
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .branch-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .branch-city {
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        .branch-phone {
+            direction: ltr;
+            font-weight: 700;
+            color: var(--amber);
+            font-size: 0.9rem;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .site-footer {
+            background: var(--navy);
+            color: #cbd5e1;
+            padding: 36px 0 24px;
+            text-align: center;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            font-size: 0.88rem;
+        }
+
+        .footer-links a:hover, .footer-links button:hover {
+            color: #fbbf24;
+        }
+
+        .footer-copy {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 14px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        /* ==================== MODALS & DRAWER ==================== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .drawer-overlay {
+            justify-content: flex-start;
+            padding: 0;
+        }
+
+        .drawer-panel {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 520px;
+            max-height: 92vh;
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-panel.wide {
+            max-width: 780px;
+        }
+
+        .panel-head {
+            background: var(--navy);
+            color: #fff;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .panel-head h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .btn-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .panel-body {
+            padding: 18px 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .panel-foot {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        /* ==================== CART ITEMS ==================== */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #fff;
+            border: 1px solid var(--border);
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .btn-danger-soft {
+            background: var(--danger-bg);
+            color: var(--danger);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            background: #16a34a;
+            color: #fff;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #15803d;
+        }
+
+        /* ==================== ADMIN FORMS & TABS ==================== */
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: #f1f5f9;
+            color: var(--slate);
+        }
+
+        .tab-btn.active {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .admin-product-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+        }
+
+        .admin-prod-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .admin-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: var(--navy);
+            flex-shrink: 0;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #cbd5e1;
+            font-size: 0.92rem;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            border-color: var(--amber);
+        }
+
+        .img-preview-box {
+            width: 100%;
+            height: 150px;
+            border-radius: var(--radius-sm);
+            border: 1px dashed #cbd5e1;
+            background: var(--bg);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .img-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+        }
+
+        /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .branches-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (min-width: 960px) {
+            .desktop-nav {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: none;
+            }
+            .hero-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .two-col-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#home" class="brand">
+                <div class="brand-logo-wrap" id="header-logo-container">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-text-ar">جودي باك</div>
+                    <div class="brand-text-en">JOODY PACK</div>
+                </div>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="#home">الرئيسية</a>
+                <a href="#about">عن الشركة</a>
+                <a href="#products-catalog">المنتجات</a>
+                <a href="#branches">الفروع</a>
+                <a href="#contact">اتصل بنا</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="btn-icon btn-admin" onclick="openAdminGate()">لوحة الأدمن</button>
+                <button type="button" class="btn-icon btn-cart" onclick="openCart()">
+                    <span>السلة</span>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button type="button" class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="القائمة">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <nav class="mobile-menu" id="mobile-menu">
+            <a href="#home" onclick="closeMobileMenu()">الرئيسية</a>
+            <a href="#about" onclick="closeMobileMenu()">عن الشركة</a>
+            <a href="#products-catalog" onclick="closeMobileMenu()">المنتجات</a>
+            <a href="#branches" onclick="closeMobileMenu()">الفروع</a>
+            <a href="#contact" onclick="closeMobileMenu()">اتصل بنا</a>
+        </nav>
+    </header>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">★ مصنع جودي الدولي للتصنيع والتعبئة والتغليف</div>
+                <h1 id="hero-title">حلول تغليف وألمنيوم احترافية بمعايير جودة عالمية</h1>
+                <p id="hero-subtitle">نصنّع ونورّد أجود أطباق الألمنيوم، صحون السرفيس، الأكواب الحرارية، ورولات القصدير من مدينة جدة الصناعية الثالثة إلى كافة مناطق المملكة.</p>
+                <div class="hero-actions">
+                    <a href="#products-catalog" class="btn-primary">تصفح المنتجات</a>
+                    <a href="#contact" class="btn-outline-light">طلب عرض سعر</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <div class="stat-num">+8</div>
+                        <div class="stat-label">خطوط أصناف رئيسية</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">5</div>
+                        <div class="stat-label">فروع في المملكة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">100%</div>
+                        <div class="stat-label">جودة غذائية معتمدة</div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center;">
+                <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:28px;">
+                    <svg viewBox="0 0 240 160" width="100%" style="max-width:300px;margin:0 auto;display:block;">
+                        <rect x="20" y="35" width="200" height="90" rx="14" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+                        <rect x="38" y="52" width="75" height="56" rx="8" fill="#334155"/>
+                        <rect x="127" y="52" width="75" height="56" rx="8" fill="#334155"/>
+                        <text x="120" y="24" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="bold">JOODY PACK • KSA</text>
+                        <text x="120" y="148" text-anchor="middle" fill="#cbd5e1" font-size="12">مدينة جدة الصناعية الثالثة</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCTS CATALOG ==================== -->
+    <section id="products-catalog" class="section">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">كتالوج المنتجات</span>
+                <h2 class="section-title">تشكيلة أصناف جودي باك</h2>
+                <p class="section-desc">تصفح الأقسام وأضف المنتجات المطلوبة إلى سلة الاستفسارات لإرسال طلب عرض سعر موحد عبر واتساب.</p>
+            </div>
+
+            <div class="search-wrap">
+                <input type="text" id="product-search" class="search-input" oninput="renderProducts()" placeholder="ابحث باسم المنتج أو القسم...">
+                <span class="search-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </span>
+            </div>
+
+            <div class="filters" id="category-filters"></div>
+
+            <div class="products-grid" id="products-grid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT & BRANCHES ==================== -->
+    <section id="about" class="section info-section">
+        <div class="container">
+            <div class="two-col-grid">
+                <div class="info-card" id="contact">
+                    <h3>عن المصنع ومعلومات التواصل</h3>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span>📍</span>
+                            <div><strong>العنوان</strong><span id="info-address">مدينة جدة الصناعية الثالثة، 22772</span></div>
+                        </div>
+                        <div class="info-item">
+                            <span>🕒</span>
+                            <div><strong>ساعات العمل</strong><span id="info-hours">يومياً ما عدا الجمعة من 10:00 صباحاً إلى 5:00 مساءً</span></div>
+                        </div>
+                        <div class="info-item">
+                            <span>✉️</span>
+                            <div><strong>البريد الإلكتروني</strong><span id="info-email">info@joodypack.sa | sales@joodypack.sa</span></div>
+                        </div>
+                        <div class="info-item">
+                            <span>💬</span>
+                            <div><strong>واتساب المبيعات</strong><span id="info-wa" dir="ltr">0559000473</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card" id="branches">
+                    <h3>فروعنا في المملكة</h3>
+                    <div class="branches-grid" id="branches-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div style="font-size:1.15rem;font-weight:900;color:#fff;">جودي باك | Joody Pack</div>
+            <div class="footer-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#products-catalog">المنتجات</a>
+                <a href="#branches">الفروع</a>
+                <button type="button" onclick="openAdminGate()" style="color:#fbbf24;font-weight:700;">إدارة الموقع</button>
+            </div>
+            <div class="footer-copy">جميع الحقوق محفوظة مصنع جودي الدولي للتصنيع والتعبئة والتغليف © 2026</div>
+        </div>
+    </footer>
+
+    <!-- ==================== CART DRAWER ==================== -->
+    <div class="overlay drawer-overlay hidden" id="cart-drawer">
+        <div class="drawer-panel">
+            <div class="panel-head">
+                <h3>سلة الاستفسارات</h3>
+                <button type="button" class="btn-close" onclick="closeCart()">×</button>
+            </div>
+            <div class="panel-body" id="cart-items-container"></div>
+            <div class="panel-foot">
+                <div style="display:flex;justify-content:space-between;font-weight:900;margin-bottom:12px;">
+                    <span>الإجمالي التقديري</span>
+                    <span id="cart-total" style="color:var(--amber);">0.00 ر.س</span>
+                </div>
+                <button type="button" class="btn-whatsapp" onclick="sendWhatsAppOrder()">إرسال الطلب عبر واتساب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+    <div class="overlay hidden" id="admin-login-modal">
+        <div class="modal-panel" style="max-width:400px;">
+            <div class="panel-head">
+                <h3>دخول لوحة تحكم الأدمن</h3>
+                <button type="button" class="btn-close" onclick="closeModal('admin-login-modal')">×</button>
+            </div>
+            <form class="panel-body" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="login-user" class="form-control" required placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="login-pass" class="form-control" required placeholder="••••••••">
+                </div>
+                <div id="login-error" class="hidden" style="color:var(--danger);font-size:0.84rem;font-weight:700;margin-bottom:10px;">
+                    اسم المستخدم أو كلمة المرور غير صحيحة.
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;">تسجيل الدخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+    <div class="overlay hidden" id="admin-dashboard-modal">
+        <div class="modal-panel wide">
+            <div class="panel-head">
+                <h3>لوحة تحكم الأدمن — جودي باك</h3>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button type="button" onclick="logoutAdmin()" style="background:#be123c;color:#fff;padding:6px 12px;border-radius:8px;font-size:0.8rem;font-weight:700;">خروج</button>
+                    <button type="button" class="btn-close" onclick="closeModal('admin-dashboard-modal')">×</button>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="admin-tabs">
+                    <button type="button" class="tab-btn active" id="tab-btn-products" onclick="switchAdminTab('products')">إدارة المنتجات</button>
+                    <button type="button" class="tab-btn" id="tab-btn-settings" onclick="switchAdminTab('settings')">الشعار والإعدادات</button>
+                    <button type="button" class="tab-btn" id="tab-btn-branches" onclick="switchAdminTab('branches')">بيانات الفروع</button>
+                    <button type="button" class="btn-danger-soft" onclick="resetDefaults()" style="margin-right:auto;">استعادة الافتراضي</button>
+                </div>
+
+                <!-- Tab: Products -->
+                <div id="admin-tab-products">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+                        <h4 style="font-size:1rem;font-weight:800;">المنتجات الحالية (<span id="admin-prod-count">0</span>)</h4>
+                        <button type="button" class="btn-primary" style="padding:9px 16px;font-size:0.86rem;" onclick="openProductForm()">+ إضافة منتج جديد</button>
+                    </div>
+                    <div id="admin-products-list"></div>
+                </div>
+
+                <!-- Tab: Settings -->
+                <form id="admin-tab-settings" class="hidden" onsubmit="saveSettings(event)">
+                    <div class="form-group">
+                        <label>رابط الشعار (أو ارفع صورة من جهازك)</label>
+                        <input type="text" id="set-logo" class="form-control" dir="ltr" placeholder="https://...">
+                        <input type="file" accept="image/*" class="form-control" style="margin-top:6px;" onchange="handleLogoFile(event)">
+                    </div>
+                    <div class="form-group">
+                        <label>عنوان الواجهة الرئيسية</label>
+                        <input type="text" id="set-hero-title" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الواتساب</label>
+                        <input type="text" id="set-wa" class="form-control" dir="ltr">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="text" id="set-email" class="form-control" dir="ltr">
+                    </div>
+                    <div class="form-group">
+                        <label>ساعات العمل</label>
+                        <input type="text" id="set-hours" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>العنوان</label>
+                        <input type="text" id="set-address" class="form-control">
+                    </div>
+                    <button type="submit" class="btn-primary">حفظ الإعدادات</button>
+                </form>
+
+                <!-- Tab: Branches -->
+                <form id="admin-tab-branches" class="hidden" onsubmit="saveBranches(event)">
+                    <div id="admin-branches-inputs"></div>
+                    <button type="submit" class="btn-primary" style="margin-top:8px;">حفظ أرقام الفروع</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PRODUCT ADD/EDIT POPUP MODAL ==================== -->
+    <div class="overlay hidden" id="product-form-modal" style="z-index:80;">
+        <div class="modal-panel">
+            <div class="panel-head">
+                <h3 id="product-form-title">إضافة منتج جديد</h3>
+                <button type="button" class="btn-close" onclick="closeModal('product-form-modal')">×</button>
+            </div>
+            <form class="panel-body" onsubmit="saveProduct(event)">
+                <input type="hidden" id="prod-id">
+                <div class="form-group">
+                    <label>اسم المنتج</label>
+                    <input type="text" id="prod-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>القسم</label>
+                    <select id="prod-cat" class="form-control" required>
+                        <option value="أصناف مقسمة">أصناف مقسمة</option>
+                        <option value="أصناف مستطيلة">أصناف مستطيلة</option>
+                        <option value="أصناف دائرية">أصناف دائرية</option>
+                        <option value="صحون السرفيس">صحون السرفيس</option>
+                        <option value="أكواب">أكواب</option>
+                        <option value="رولات القصدير">رولات القصدير</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>السعر (ر.س)</label>
+                    <input type="number" step="0.01" min="0" id="prod-price" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>وصف مختصر</label>
+                    <textarea id="prod-desc" rows="2" class="form-control"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة (اختياري)</label>
+                    <input type="text" id="prod-image" class="form-control" dir="ltr" oninput="updateProdPreview()" placeholder="https://...">
+                    <input type="file" accept="image/*" class="form-control" style="margin-top:6px;" onchange="handleProductImageFile(event)">
+                    <div class="img-preview-box">
+                        <img id="prod-preview-img" src="" alt="معاينة الصورة">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;">حفظ المنتج</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+        // Subtle Developer Signature in Console (F12)
+        console.log(
+            '%c Crafted by Ahmed Al-Harbi %c UI/UX Redesign ',
+            'background:#0f172a;color:#f8fafc;padding:4px 8px;border-radius:4px 0 0 4px;font-weight:700;',
+            'background:#d97706;color:#fff;padding:4px 8px;border-radius:0 4px 4px 0;'
+        );
+
+        const STORAGE_KEY = 'joodypack_data_v3';
+        const CATEGORIES = ['الكل', 'أصناف مقسمة', 'أصناف مستطيلة', 'أصناف دائرية', 'صحون السرفيس', 'أكواب', 'رولات القصدير'];
+
+        function makeSvgPlaceholder(label) {
+            const safe = String(label || 'جودي باك').replace(/[<>&"']/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0f172a"/>
+                        <stop offset="100%" stop-color="#334155"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="260" fill="url(#g)"/>
+                <rect x="145" y="65" width="110" height="72" rx="12" fill="none" stroke="#fbbf24" stroke-width="3"/>
+                <line x1="175" y1="80" x2="225" y2="80" stroke="#94a3b8" stroke-width="3"/>
+                <line x1="175" y1="100" x2="225" y2="100" stroke="#94a3b8" stroke-width="3"/>
+                <line x1="175" y1="120" x2="225" y2="120" stroke="#94a3b8" stroke-width="3"/>
+                <text x="200" y="182" text-anchor="middle" fill="#fcd34d" font-family="Tahoma, Arial" font-size="16" font-weight="bold">JOODY PACK</text>
+                <text x="200" y="212" text-anchor="middle" fill="#f8fafc" font-family="Tahoma, Arial" font-size="18" font-weight="bold">${safe}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_DATA = {
+            settings: {
+                logo: '',
+                heroTitle: 'حلول تغليف وألمنيوم احترافية بمعايير جودة عالمية',
+                heroSubtitle: 'نصنّع ونورّد أجود أطباق الألمنيوم، صحون السرفيس، الأكواب الحرارية، ورولات القصدير من مدينة جدة الصناعية الثالثة إلى كافة مناطق المملكة.',
+                whatsapp: '0559000473',
+                email: 'info@joodypack.sa | sales@joodypack.sa',
+                hours: 'يومياً ما عدا الجمعة من 10:00 صباحاً إلى 5:00 مساءً',
+                address: 'مدينة جدة الصناعية الثالثة، 22772'
+            },
+            branches: [
+                { city: 'جدة', phone: '0532863251 - 0530232337' },
+                { city: 'الرياض', phone: '0539135925' },
+                { city: 'الدمام', phone: '0559366833' },
+                { city: 'المدينة المنورة', phone: '0539135516' },
+                { city: 'تبوك', phone: '0539135516' }
+            ],
+            products: [
+                { id: 1, name: 'صحن مقسم 3 خانات', category: 'أصناف مقسمة', price: 85, desc: 'أطباق ألمنيوم مقسمة عالية الجودة لحفظ الوجبات الساخنة وتقديمها بشكل أنيق.', image: '' },
+                { id: 2, name: 'صحن مستطيل عائلي كبير', category: 'أصناف مستطيلة', price: 95, desc: 'مناسب للولائم والمطاعم والطبخ المنزلي، يتحمل درجات الحرارة العالية.', image: '' },
+                { id: 3, name: 'صحن دائري عميق 105', category: 'أصناف دائرية', price: 70, desc: 'تصميم دائري عميق مانع للتسرب ومثالي للحلويات والأطباق الرئيسية.', image: '' },
+                { id: 4, name: 'صحن سرفيس ضيافة فاخر', category: 'صحون السرفيس', price: 120, desc: 'صحون تقديم متينة ومصقولة للمناسبات والبوفيهات المفتوحة.', image: '' },
+                { id: 5, name: 'أكواب ألمنيوم حرارية', category: 'أكواب', price: 45, desc: 'أكواب عملية تحفظ الحرارة وتناسب المخابز والحلويات والمشروبات.', image: '' },
+                { id: 6, name: 'رول قصدير شديد التحمل 300 متر', category: 'رولات القصدير', price: 65, desc: 'رقائق ألمنيوم سميكة للاستخدام التجاري والمطابخ المركزية.', image: '' },
+                { id: 7, name: 'صحن مقسم 4 خانات للولائم', category: 'أصناف مقسمة', price: 110, desc: 'تقسيم عملي لأربع وجبات أو أصناف جانبية مع ثبات ممتاز أثناء التوصيل.', image: '' },
+                { id: 8, name: 'صحن مستطيل وسط مع غطاء شفاف', category: 'أصناف مستطيلة', price: 55, desc: 'يأتي مع غطاء محكم يحافظ على نضارة الطعام ويسهل التخزين.', image: '' }
+            ]
+        };
+
+        let siteData = loadSiteData();
+        let activeCategory = 'الكل';
+        let cart = [];
+        let isAdminLoggedIn = false;
+
+        function loadSiteData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+                const parsed = JSON.parse(raw);
+                return {
+                    settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) },
+                    branches: Array.isArray(parsed.branches) && parsed.branches.length ? parsed.branches : JSON.parse(JSON.stringify(DEFAULT_DATA.branches)),
+                    products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : JSON.parse(JSON.stringify(DEFAULT_DATA.products))
+                };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+        }
+
+        function saveSiteData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+            } catch (e) {
+                showToast('تعذر الحفظ المحلي بسبب امتلاء مساحة المتصفح');
+            }
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.remove('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function renderSettings() {
+            const s = siteData.settings;
+            document.getElementById('hero-title').textContent = s.heroTitle;
+            document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+            document.getElementById('info-address').textContent = s.address;
+            document.getElementById('info-hours').textContent = s.hours;
+            document.getElementById('info-email').textContent = s.email;
+            document.getElementById('info-wa').textContent = s.whatsapp;
+
+            const logoBox = document.getElementById('header-logo-container');
+            if (s.logo && s.logo.trim()) {
+                logoBox.innerHTML = `<img src="${s.logo}" alt="Joody Pack Logo">`;
+            } else {
+                logoBox.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>`;
+            }
+        }
+
+        function renderBranches() {
+            const container = document.getElementById('branches-list');
+            container.innerHTML = siteData.branches.map(b => `
+                <div class="branch-item">
+                    <span class="branch-city">${b.city}</span>
+                    <span class="branch-phone">${b.phone}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderCategoryFilters() {
+            const el = document.getElementById('category-filters');
+            el.innerHTML = CATEGORIES.map(cat => `
+                <button type="button" class="filter-btn ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategoryFilters();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const query = (document.getElementById('product-search').value || '').trim().toLowerCase();
+
+            let list = activeCategory === 'الكل'
+                ? siteData.products
+                : siteData.products.filter(p => p.category === activeCategory);
+
+            if (query) {
+                list = list.filter(p =>
+                    (p.name || '').toLowerCase().includes(query) ||
+                    (p.category || '').toLowerCase().includes(query) ||
+                    (p.desc || '').toLowerCase().includes(query)
+                );
+            }
+
+            if (!list.length) {
+                grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);font-weight:700;">لا توجد منتجات مطابقة لبحثك حالياً.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => {
+                const imgSrc = (p.image && p.image.trim()) ? p.image : makeSvgPlaceholder(p.name);
+                const fallback = makeSvgPlaceholder(p.name);
+                return `
+                    <article class="product-card">
+                        <div class="product-media">
+                            <img src="${imgSrc}" onerror="this.onerror=null;this.src='${fallback}';" alt="${p.name}">
+                            <span class="product-cat-badge">${p.category}</span>
+                        </div>
+                        <div class="product-body">
+                            <div>
+                                <div class="product-top">
+                                    <h3 class="product-title">${p.name}</h3>
+                                    <span class="product-price">${Number(p.price).toFixed(2)} ر.س</span>
+                                </div>
+                                <p class="product-desc">${p.desc || ''}</p>
+                            </div>
+                            <button type="button" class="btn-add-cart" onclick="addToCart(${p.id})">+ أضف لسلة الاستفسارات</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* ==================== CART LOGIC ==================== */
+        function addToCart(id) {
+            const prod = siteData.products.find(p => p.id === id);
+            if (!prod) return;
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...prod, qty: 1 });
+            updateCartUI();
+            showToast(`تمت إضافة "${prod.name}" للسلة`);
+        }
+
+        function updateCartQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cart-count').textContent = count;
+
+            const container = document.getElementById('cart-items-container');
+            if (!cart.length) {
+                container.innerHTML = `<div style="text-align:center;padding:40px 10px;color:var(--muted);font-weight:700;">سلة الاستفسارات فارغة حالياً.</div>`;
+                document.getElementById('cart-total').textContent = '0.00 ر.س';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                total += item.price * item.qty;
+                return `
+                    <div class="cart-item">
+                        <div style="min-width:0;">
+                            <div style="font-weight:800;font-size:0.9rem;">${item.name}</div>
+                            <div style="font-size:0.8rem;color:var(--amber);font-weight:700;">${(item.price * item.qty).toFixed(2)} ر.س</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" onclick="updateCartQty(${item.id}, -1)">-</button>
+                            <span style="min-width:20px;text-align:center;font-weight:800;">${item.qty}</span>
+                            <button type="button" class="qty-btn" onclick="updateCartQty(${item.id}, 1)">+</button>
+                            <button type="button" class="btn-danger-soft" onclick="removeFromCart(${item.id})">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-total').textContent = `${total.toFixed(2)} ر.س`;
+        }
+
+        function openCart() {
+            updateCartUI();
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function sendWhatsAppOrder() {
+            if (!cart.length) {
+                showToast('أضف منتجاً واحداً على الأقل أولاً');
+                return;
+            }
+            const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} × ${i.qty} = ${(i.price * i.qty).toFixed(2)} ر.س`);
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const msg = `مرحباً، أود الاستفسار وطلب عرض سعر من جودي باك:\n${lines.join('\n')}\n\nالإجمالي التقديري: ${total.toFixed(2)} ر.س`;
+            const rawWa = (siteData.settings.whatsapp || '0559000473').replace(/\D/g, '');
+            const intlWa = rawWa.startsWith('0') ? '966' + rawWa.slice(1) : (rawWa.startsWith('966') ? rawWa : '966' + rawWa);
+            window.open(`https://wa.me/${intlWa}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        /* ==================== ADMIN LOGIC ==================== */
+        function openAdminGate() {
+            if (isAdminLoggedIn) {
+                openAdminDashboard();
+            } else {
+                document.getElementById('login-error').classList.add('hidden');
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-user').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            if (user === 'admin' && pass === 'admin1212') {
+                isAdminLoggedIn = true;
+                closeModal('admin-login-modal');
+                openAdminDashboard();
+                showToast('مرحباً بك في لوحة تحكم الأدمن');
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            closeModal('admin-dashboard-modal');
+            showToast('تم تسجيل الخروج');
+        }
+
+        function openAdminDashboard() {
+            populateAdmin();
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+        }
+
+        function switchAdminTab(tab) {
+            ['products', 'settings', 'branches'].forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+                document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === tab);
+            });
+        }
+
+        function populateAdmin() {
+            document.getElementById('admin-prod-count').textContent = siteData.products.length;
+            const list = document.getElementById('admin-products-list');
+            list.innerHTML = siteData.products.map(p => {
+                const thumb = (p.image && p.image.trim()) ? p.image : makeSvgPlaceholder(p.name);
+                const fallback = makeSvgPlaceholder(p.name);
+                return `
+                    <div class="admin-product-row">
+                        <div class="admin-prod-info">
+                            <img src="${thumb}" onerror="this.onerror=null;this.src='${fallback}';" class="admin-thumb" alt="${p.name}">
+                            <div style="min-width:0;">
+                                <div style="font-weight:800;font-size:0.9rem;">${p.name}</div>
+                                <div style="font-size:0.78rem;color:var(--muted);">${p.category} • <strong style="color:var(--amber);">${Number(p.price).toFixed(2)} ر.س</strong></div>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:6px;flex-shrink:0;">
+                            <button type="button" onclick="openProductForm(${p.id})" style="background:#fef3c7;color:#92400e;padding:7px 10px;border-radius:8px;font-size:0.78rem;font-weight:700;">تعديل</button>
+                            <button type="button" class="btn-danger-soft" onclick="deleteProduct(${p.id})">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const s = siteData.settings;
+            document.getElementById('set-logo').value = s.logo || '';
+            document.getElementById('set-hero-title').value = s.heroTitle || '';
+            document.getElementById('set-wa').value = s.whatsapp || '';
+            document.getElementById('set-email').value = s.email || '';
+            document.getElementById('set-hours').value = s.hours || '';
+            document.getElementById('set-address').value = s.address || '';
+
+            const brContainer = document.getElementById('admin-branches-inputs');
+            brContainer.innerHTML = siteData.branches.map((b, i) => `
+                <div class="form-group">
+                    <label>فرع ${b.city}</label>
+                    <input type="text" class="form-control" dir="ltr" data-branch-idx="${i}" value="${b.phone}">
+                </div>
+            `).join('');
+        }
+
+        function openProductForm(id = null) {
+            const titleEl = document.getElementById('product-form-title');
+            if (id) {
+                const p = siteData.products.find(x => x.id === id);
+                if (!p) return;
+                titleEl.textContent = 'تعديل المنتج';
+                document.getElementById('prod-id').value = p.id;
+                document.getElementById('prod-name').value = p.name;
+                document.getElementById('prod-cat').value = p.category;
+                document.getElementById('prod-price').value = p.price;
+                document.getElementById('prod-desc').value = p.desc || '';
+                document.getElementById('prod-image').value = p.image || '';
+            } else {
+                titleEl.textContent = 'إضافة منتج جديد';
+                document.getElementById('prod-id').value = '';
+                document.getElementById('prod-name').value = '';
+                document.getElementById('prod-cat').value = 'أصناف مقسمة';
+                document.getElementById('prod-price').value = '';
+                document.getElementById('prod-desc').value = '';
+                document.getElementById('prod-image').value = '';
+            }
+            updateProdPreview();
+            document.getElementById('product-form-modal').classList.remove('hidden');
+        }
+
+        function updateProdPreview() {
+            const name = document.getElementById('prod-name').value || 'جودي باك';
+            const url = document.getElementById('prod-image').value.trim();
+            document.getElementById('prod-preview-img').src = url || makeSvgPlaceholder(name);
+        }
+
+        function handleProductImageFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.getElementById('prod-image').value = ev.target.result;
+                updateProdPreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('prod-id').value;
+            const data = {
+                id: idVal ? Number(idVal) : Date.now(),
+                name: document.getElementById('prod-name').value.trim(),
+                category: document.getElementById('prod-cat').value,
+                price: parseFloat(document.getElementById('prod-price').value) || 0,
+                desc: document.getElementById('prod-desc').value.trim(),
+                image: document.getElementById('prod-image').value.trim()
+            };
+
+            if (idVal) {
+                const idx = siteData.products.findIndex(p => p.id === data.id);
+                if (idx !== -1) siteData.products[idx] = data;
+                showToast('تم تحديث المنتج بنجاح');
+            } else {
+                siteData.products.unshift(data);
+                showToast('تمت إضافة المنتج الجديد');
+            }
+            saveSiteData();
+            renderProducts();
+            populateAdmin();
+            closeModal('product-form-modal');
+        }
+
+        function deleteProduct(id) {
+            siteData.products = siteData.products.filter(p => p.id !== id);
+            saveSiteData();
+            renderProducts();
+            populateAdmin();
+            showToast('تم حذف المنتج');
+        }
+
+        function handleLogoFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                document.getElementById('set-logo').value = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            siteData.settings.logo = document.getElementById('set-logo').value.trim();
+            siteData.settings.heroTitle = document.getElementById('set-hero-title').value.trim();
+            siteData.settings.whatsapp = document.getElementById('set-wa').value.trim();
+            siteData.settings.email = document.getElementById('set-email').value.trim();
+            siteData.settings.hours = document.getElementById('set-hours').value.trim();
+            siteData.settings.address = document.getElementById('set-address').value.trim();
+            saveSiteData();
+            renderSettings();
+            showToast('تم حفظ الإعدادات بنجاح');
+        }
+
+        function saveBranches(e) {
+            e.preventDefault();
+            document.querySelectorAll('[data-branch-idx]').forEach(input => {
+                const idx = Number(input.getAttribute('data-branch-idx'));
+                if (siteData.branches[idx]) siteData.branches[idx].phone = input.value.trim();
+            });
+            saveSiteData();
+            renderBranches();
+            showToast('تم تحديث أرقام الفروع');
+        }
+
+        function resetDefaults() {
+            siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveSiteData();
+            renderSettings();
+            renderBranches();
+            renderProducts();
+            populateAdmin();
+            showToast('تمت استعادة الإعدادات الافتراضية');
+        }
+
+        /* ==================== INIT ==================== */
+        renderSettings();
+        renderBranches();
+        renderCategoryFilters();
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
